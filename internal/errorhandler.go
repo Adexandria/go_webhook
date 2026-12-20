@@ -17,3 +17,8 @@ func SuccessResponse(data ...any) *WebhookResponse {
 		Data:  data,
 	}
 }
+
+type RequestResponse struct {
+	StatusCode int    `json:"status_code"`
+	Error      string `json:"error"`
+}
