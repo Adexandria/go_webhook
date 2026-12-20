@@ -27,3 +27,13 @@ BEGIN
     DELETE FROM subscribers WHERE id = subscriber_id;
 END;
 $$;
+
+CREATE OR REPLACE PROCEDURE get_subscriber(
+    subscriber_id INTEGER, OUT topic_id INTEGER, OUT endpoint TEXT
+    )
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    SELECT topic_id, endpoint INTO topic_id, endpoint FROM subscribers WHERE id = subscriber_id;
+END;
+$$;

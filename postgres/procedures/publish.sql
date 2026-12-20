@@ -29,11 +29,12 @@ END;
 $$;
 
 CREATE OR REPLACE PROCEDURE record_response(
-    delivery_id INTEGER, status_code INTEGER, error TEXT, attempt INTEGER
+    delivery_id INTEGER, status_code INTEGER, error TEXT, attempt INTEGER, OUT response_id INTEGER DEFAULT NULL
     )
 LANGUAGE plpgsql
 AS $$
 BEGIN
     INSERT INTO responses(delivery_id, status_code, error, attempt)
     VALUES (delivery_id, status_code, error, attempt);
+    SELECT id INTO response_id FROM responses WHERE delivery_id = delivery_id AND attempt = attempt;
 END;
